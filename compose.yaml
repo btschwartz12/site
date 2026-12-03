@@ -1,5 +1,6 @@
 services:
   bliss-site:
+    restart: unless-stopped
     build: .
     env_file: .env
     environment:
@@ -11,6 +12,7 @@ services:
     command: ./app --port 8080
 
   rust-site:
+    restart: unless-stopped
     build:
       context: ./rust
       dockerfile: Dockerfile
@@ -18,6 +20,7 @@ services:
       - PORT=8000
 
   c-site:
+    restart: unless-stopped
     build:
       context: ./c
       dockerfile: Dockerfile
